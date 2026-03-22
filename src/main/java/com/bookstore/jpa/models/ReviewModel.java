@@ -3,6 +3,8 @@ package com.bookstore.jpa.models;
 import java.io.Serializable;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -18,7 +20,18 @@ public class ReviewModel implements Serializable {
     @Column(nullable = false)
     private String comment;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @OneToOne
+    @JoinColumn(name = "book_id")
+    private BookModel book;
    
+    public BookModel getBook() {
+        return book;
+    }
+    public void setBook(BookModel book) {
+        this.book = book;
+    }
+    
 
     public String getComment() {
         return comment;
